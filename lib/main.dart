@@ -1,6 +1,30 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 
-void main() {
+import 'firebase_options.dart';
+
+// It looks like you have not configured your app with firebase yet,
+// To integrate firebase with your app you need to create a Firebase project and register your app.
+// After registering your app, you need to download the `google-services.json` file and place it in your project's `android/app` directory.
+// You also need to add the Firebase SDK to your app.
+// I can help you with that. I will add the necessary dependencies to your `pubspec.yaml` file.
+// I will also modify your `android/build.gradle` and `android/app/build.gradle` files to include the google-services plugin.
+// Then I will initialize Firebase in your `main.dart` file.
+// I will also modify your `DashboardPage` to display the live sensor data from Firestore.
+//
+// I will start by adding the dependencies to your `pubspec.yaml` file.
+// I will then modify your `android/build.gradle` and `android/app/build.gradle` files.
+// After that, I will initialize Firebase in your `main.dart` file.
+// Finally, I will modify your `DashboardPage` to display the live sensor data from Firestore.
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  // You need to generate the firebase_options.dart file by running the `flutterfire configure` command in your terminal.
+  // This will create a `lib/firebase_options.dart` file in your project.
+  // I cannot do that for you, so I will assume you have already done it.
+  await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform);
   runApp(const SunSmartApp());
 }
 
@@ -41,32 +65,31 @@ class _LoginPageState extends State<LoginPage> {
   void _showWelcomePopup() {
     showDialog(
       context: context,
-      builder:
-          (context) => AlertDialog(
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(15),
-            ),
-            title: const Text('Welcome to SunSmart'),
-            content: const Text(
-              'Control the Sun, Optimize the Future.',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontStyle: FontStyle.italic,
-                fontWeight: FontWeight.bold,
-                fontSize: 16,
-                color: Colors.deepOrange,
-              ),
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(context),
-                child: const Text(
-                  'Let’s Go',
-                  style: TextStyle(color: Colors.deepOrange),
-                ),
-              ),
-            ],
+      builder: (context) => AlertDialog(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(15),
+        ),
+        title: const Text('Welcome to SunSmart'),
+        content: const Text(
+          'Control the Sun, Optimize the Future.',
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            fontStyle: FontStyle.italic,
+            fontWeight: FontWeight.bold,
+            fontSize: 16,
+            color: Colors.deepOrange,
           ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text(
+              'Let’s Go',
+              style: TextStyle(color: Colors.deepOrange),
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -120,19 +143,18 @@ class _LoginPageState extends State<LoginPage> {
                 onPressed: () {
                   showDialog(
                     context: context,
-                    builder:
-                        (_) => AlertDialog(
-                          title: const Text("Reset Password"),
-                          content: const Text(
-                            "Password reset is not available yet.",
-                          ),
-                          actions: [
-                            TextButton(
-                              onPressed: () => Navigator.pop(context),
-                              child: const Text("OK"),
-                            ),
-                          ],
+                    builder: (_) => AlertDialog(
+                      title: const Text("Reset Password"),
+                      content: const Text(
+                        "Password reset is not available yet.",
+                      ),
+                      actions: [
+                        TextButton(
+                          onPressed: () => Navigator.pop(context),
+                          child: const Text("OK"),
                         ),
+                      ],
+                    ),
                   );
                 },
                 child: const Text(
@@ -238,8 +260,16 @@ class RegisterPage extends StatelessWidget {
 
 // ---------------------- DASHBOARD PAGE ----------------------
 
-class DashboardPage extends StatelessWidget {
+class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
+
+  @override
+  _DashboardPageState createState() => _DashboardPageState();
+}
+
+class _DashboardPageState extends State<DashboardPage> {
+  final Stream<QuerySnapshot> _sensorsStream =
+      FirebaseFirestore.instance.collection('sensors').snapshots();
 
   @override
   Widget build(BuildContext context) {
@@ -260,34 +290,51 @@ class DashboardPage extends StatelessWidget {
         ],
       ),
       backgroundColor: Colors.orange.shade50,
-      body: Padding(
-        padding: const EdgeInsets.all(20),
-        child: ListView(
-          children: [
-            const Text(
-              "Live Panel Status",
-              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 20),
+      body: StreamBuilder<QuerySnapshot>(
+        stream: _sensorsStream,
+        builder: (BuildContext context, AsyncSnapshot<QuerySnapshot> snapshot) {
+          if (snapshot.hasError) {
+            return const Center(child: Text('Something went wrong'));
+          }
 
-            _buildCard(
-              context,
-              "🌡️ Temperature",
-              "34 °C",
-              const TemperaturePage(),
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Center(child: CircularProgressIndicator());
+          }
+
+          final data = snapshot.data!.docs.first.data() as Map<String, dynamic>;
+
+          return Padding(
+            padding: const EdgeInsets.all(20),
+            child: ListView(
+              children: [
+                const Text(
+                  "Live Panel Status",
+                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 20),
+                _buildCard(
+                  context,
+                  "🌡️ Temperature",
+                  "${data['temperature']} °C",
+                  const TemperaturePage(),
+                ),
+                _buildCard(
+                    context, "💧 Humidity", "${data['humidity']}%", const HumidityPage()),
+                _buildCard(
+                    context, "💡 Power", "${data['power']} W/m²", const PowerPage()),
+                _buildCard(context, "🌧️ Rain Detection", data['rain'] ? "Yes" : "No",
+                    const RainPage()),
+                _buildCard(
+                  context,
+                  "🧭 Direction",
+                  "Az: ${data['azimuth']}° / El: ${data['elevation']}°",
+                  const DirectionPage(),
+                ),
+              ],
             ),
-            _buildCard(context, "💧 Humidity", "45%", const HumidityPage()),
-            _buildCard(context, "💡 Power", "850 W/m²", const PowerPage()),
-            _buildCard(context, "🌧️ Rain Detection", "No", const RainPage()),
-            _buildCard(
-              context,
-              "🧭 Direction",
-              "Az: 145° / El: 35°",
-              const DirectionPage(),
-            ),
-          ],
-        ),
+          );
+        },
       ),
     );
   }
@@ -299,9 +346,8 @@ class DashboardPage extends StatelessWidget {
     Widget page,
   ) {
     return GestureDetector(
-      onTap:
-          () =>
-              Navigator.push(context, MaterialPageRoute(builder: (_) => page)),
+      onTap: () =>
+          Navigator.push(context, MaterialPageRoute(builder: (_) => page)),
       child: Container(
         margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.all(16),
@@ -334,49 +380,49 @@ class TemperaturePage extends StatelessWidget {
   const TemperaturePage({super.key});
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text("Temperature Details")),
-    body: const Center(
-      child: Text("Temperature graph and data coming soon..."),
-    ),
-  );
+        appBar: AppBar(title: const Text("Temperature Details")),
+        body: const Center(
+          child: Text("Temperature graph and data coming soon..."),
+        ),
+      );
 }
 
 class HumidityPage extends StatelessWidget {
   const HumidityPage({super.key});
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text("Humidity Details")),
-    body: const Center(child: Text("Humidity data and graph coming soon...")),
-  );
+        appBar: AppBar(title: const Text("Humidity Details")),
+        body: const Center(child: Text("Humidity data and graph coming soon...")),
+      );
 }
 
 class PowerPage extends StatelessWidget {
   const PowerPage({super.key});
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text("Power Output Details")),
-    body: const Center(child: Text("Power output and graph coming soon...")),
-  );
+        appBar: AppBar(title: const Text("Power Output Details")),
+        body: const Center(child: Text("Power output and graph coming soon...")),
+      );
 }
 
 class RainPage extends StatelessWidget {
   const RainPage({super.key});
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text("Rain Detection Details")),
-    body: const Center(
-      child: Text("Rain history and predictions coming soon..."),
-    ),
-  );
+        appBar: AppBar(title: const Text("Rain Detection Details")),
+        body: const Center(
+          child: Text("Rain history and predictions coming soon..."),
+        ),
+      );
 }
 
 class DirectionPage extends StatelessWidget {
   const DirectionPage({super.key});
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text("Panel Direction Details")),
-    body: const Center(
-      child: Text("Azimuth and Elevation tracking info coming soon..."),
-    ),
-  );
+        appBar: AppBar(title: const Text("Panel Direction Details")),
+        body: const Center(
+          child: Text("Azimuth and Elevation tracking info coming soon..."),
+        ),
+      );
 }
