@@ -8,25 +8,6 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:65817029093:android:aabf7b5ff861ab8548270c",
-        "android_client_info": {
-          "package_name": "com.Devs.SunSmart"
-        }
-      },
-      "oauth_client": [],
-      "api_key": [
-        {
-          "current_key": "AIzaSyBVPiNMwwuhKRjNwAPp6MTzqz5qRKiBKus"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": []
-        }
-      }
-    },
-    {
-      "client_info": {
         "mobilesdk_app_id": "1:65817029093:android:c6998a47febb5b8048270c",
         "android_client_info": {
           "package_name": "com.example.sun_app"

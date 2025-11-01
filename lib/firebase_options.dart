@@ -23,9 +23,15 @@ class DefaultFirebaseOptions {
       case TargetPlatform.android:
         return android;
       case TargetPlatform.iOS:
-        return ios;
+        throw UnsupportedError(
+          'DefaultFirebaseOptions have not been configured for ios - '
+          'you can reconfigure this by running the FlutterFire CLI again.',
+        );
       case TargetPlatform.macOS:
-        return macos;
+        throw UnsupportedError(
+          'DefaultFirebaseOptions have not been configured for macos - '
+          'you can reconfigure this by running the FlutterFire CLI again.',
+        );
       case TargetPlatform.windows:
         throw UnsupportedError(
           'DefaultFirebaseOptions have not been configured for windows - '
@@ -60,25 +66,5 @@ class DefaultFirebaseOptions {
     projectId: 'sunsmart-139e6',
     databaseURL: 'https://sunsmart-139e6-default-rtdb.firebaseio.com',
     storageBucket: 'sunsmart-139e6.firebasestorage.app',
-  );
-
-  static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyAYH4Z__Sbj2kvY5JU8iozU8Lmgt9oc6a4',
-    appId: '1:65817029093:ios:5e832cc967e6fef448270c',
-    messagingSenderId: '65817029093',
-    projectId: 'sunsmart-139e6',
-    databaseURL: 'https://sunsmart-139e6-default-rtdb.firebaseio.com',
-    storageBucket: 'sunsmart-139e6.firebasestorage.app',
-    iosBundleId: 'com.example.sunApp',
-  );
-
-  static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyAYH4Z__Sbj2kvY5JU8iozU8Lmgt9oc6a4',
-    appId: '1:65817029093:ios:5e832cc967e6fef448270c',
-    messagingSenderId: '65817029093',
-    projectId: 'sunsmart-139e6',
-    databaseURL: 'https://sunsmart-139e6-default-rtdb.firebaseio.com',
-    storageBucket: 'sunsmart-139e6.firebasestorage.app',
-    iosBundleId: 'com.example.sunApp',
   );
 }

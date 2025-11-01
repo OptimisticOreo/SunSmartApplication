@@ -11,20 +11,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sun_app/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
+  testWidgets('App builds and displays initial UI', (WidgetTester tester) async {
     // Build our app and trigger a frame.
-    await tester.pumpWidget(const SunSmartApp());
+    await tester.pumpWidget(const MyApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    // Verify that the app bar title is correct.
+    expect(find.text('Sun Smart'), findsOneWidget);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    // You can add more tests here to verify the initial state of your app.
   });
 }
