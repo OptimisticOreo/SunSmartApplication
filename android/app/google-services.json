@@ -1,13 +1,33 @@
 {
   "project_info": {
-    "project_number": "836890755915",
-    "project_id": "flutter-ai-playground-b32a3",
-    "storage_bucket": "flutter-ai-playground-b32a3.firebasestorage.app"
+    "project_number": "65817029093",
+    "firebase_url": "https://sunsmart-139e6-default-rtdb.firebaseio.com",
+    "project_id": "sunsmart-139e6",
+    "storage_bucket": "sunsmart-139e6.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:836890755915:android:ad44058f3df40bf84c1ece",
+        "mobilesdk_app_id": "1:65817029093:android:aabf7b5ff861ab8548270c",
+        "android_client_info": {
+          "package_name": "com.Devs.SunSmart"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBVPiNMwwuhKRjNwAPp6MTzqz5qRKiBKus"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:65817029093:android:c6998a47febb5b8048270c",
         "android_client_info": {
           "package_name": "com.example.sun_app"
         }
@@ -15,7 +35,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyCBIk5UORWQKH5HsWbHSnFVchj4AM8-Qd0"
+          "current_key": "AIzaSyBVPiNMwwuhKRjNwAPp6MTzqz5qRKiBKus"
         }
       ],
       "services": {

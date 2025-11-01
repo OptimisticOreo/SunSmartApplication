@@ -27,7 +27,10 @@ class DefaultFirebaseOptions {
       case TargetPlatform.macOS:
         return macos;
       case TargetPlatform.windows:
-        return windows;
+        throw UnsupportedError(
+          'DefaultFirebaseOptions have not been configured for windows - '
+          'you can reconfigure this by running the FlutterFire CLI again.',
+        );
       case TargetPlatform.linux:
         throw UnsupportedError(
           'DefaultFirebaseOptions have not been configured for linux - '
@@ -41,46 +44,41 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyBNsrRuzj2I9erdPlSMgaE8Yi39uGA49TM',
-    appId: '1:836890755915:web:cd856ccee40ee85c4c1ece',
-    messagingSenderId: '836890755915',
-    projectId: 'flutter-ai-playground-b32a3',
-    authDomain: 'flutter-ai-playground-b32a3.firebaseapp.com',
-    storageBucket: 'flutter-ai-playground-b32a3.firebasestorage.app',
+    apiKey: 'AIzaSyDzOpqAjkTKrTt_PQGfDGesI5Y5CtkXCUs',
+    appId: '1:65817029093:web:4728e97f755acf4148270c',
+    messagingSenderId: '65817029093',
+    projectId: 'sunsmart-139e6',
+    authDomain: 'sunsmart-139e6.firebaseapp.com',
+    databaseURL: 'https://sunsmart-139e6-default-rtdb.firebaseio.com',
+    storageBucket: 'sunsmart-139e6.firebasestorage.app',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyCBIk5UORWQKH5HsWbHSnFVchj4AM8-Qd0',
-    appId: '1:836890755915:android:ad44058f3df40bf84c1ece',
-    messagingSenderId: '836890755915',
-    projectId: 'flutter-ai-playground-b32a3',
-    storageBucket: 'flutter-ai-playground-b32a3.firebasestorage.app',
+    apiKey: 'AIzaSyBVPiNMwwuhKRjNwAPp6MTzqz5qRKiBKus',
+    appId: '1:65817029093:android:c6998a47febb5b8048270c',
+    messagingSenderId: '65817029093',
+    projectId: 'sunsmart-139e6',
+    databaseURL: 'https://sunsmart-139e6-default-rtdb.firebaseio.com',
+    storageBucket: 'sunsmart-139e6.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyBfjJr4v4bUvOyd59v4xlXdWoc1PPQbpdI',
-    appId: '1:836890755915:ios:5087a45d5294b4294c1ece',
-    messagingSenderId: '836890755915',
-    projectId: 'flutter-ai-playground-b32a3',
-    storageBucket: 'flutter-ai-playground-b32a3.firebasestorage.app',
+    apiKey: 'AIzaSyAYH4Z__Sbj2kvY5JU8iozU8Lmgt9oc6a4',
+    appId: '1:65817029093:ios:5e832cc967e6fef448270c',
+    messagingSenderId: '65817029093',
+    projectId: 'sunsmart-139e6',
+    databaseURL: 'https://sunsmart-139e6-default-rtdb.firebaseio.com',
+    storageBucket: 'sunsmart-139e6.firebasestorage.app',
     iosBundleId: 'com.example.sunApp',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyBfjJr4v4bUvOyd59v4xlXdWoc1PPQbpdI',
-    appId: '1:836890755915:ios:5087a45d5294b4294c1ece',
-    messagingSenderId: '836890755915',
-    projectId: 'flutter-ai-playground-b32a3',
-    storageBucket: 'flutter-ai-playground-b32a3.firebasestorage.app',
+    apiKey: 'AIzaSyAYH4Z__Sbj2kvY5JU8iozU8Lmgt9oc6a4',
+    appId: '1:65817029093:ios:5e832cc967e6fef448270c',
+    messagingSenderId: '65817029093',
+    projectId: 'sunsmart-139e6',
+    databaseURL: 'https://sunsmart-139e6-default-rtdb.firebaseio.com',
+    storageBucket: 'sunsmart-139e6.firebasestorage.app',
     iosBundleId: 'com.example.sunApp',
-  );
-
-  static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyBNsrRuzj2I9erdPlSMgaE8Yi39uGA49TM',
-    appId: '1:836890755915:web:8c26c05206bc419c4c1ece',
-    messagingSenderId: '836890755915',
-    projectId: 'flutter-ai-playground-b32a3',
-    authDomain: 'flutter-ai-playground-b32a3.firebaseapp.com',
-    storageBucket: 'flutter-ai-playground-b32a3.firebasestorage.app',
   );
 }

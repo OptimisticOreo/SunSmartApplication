@@ -1,7 +1,5 @@
 {
   "projects": {
-    "staging": "flutter-ai-playground-b32a3"
-  },
-  "targets": {},
-  "etags": {}
+    "default": "sunsmart-139e6"
+  }
 }
