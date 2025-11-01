@@ -14,6 +14,7 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
+  bool _passwordVisible = false;
 
   @override
   Widget build(BuildContext context) {
@@ -88,6 +89,7 @@ class _LoginScreenState extends State<LoginScreen> {
             controller: _emailController,
             decoration: InputDecoration(
               labelText: 'Email',
+              prefixIcon: const Icon(Icons.person),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(8.0),
               ),
@@ -98,11 +100,22 @@ class _LoginScreenState extends State<LoginScreen> {
             controller: _passwordController,
             decoration: InputDecoration(
               labelText: 'Password',
+              prefixIcon: const Icon(Icons.lock),
+              suffixIcon: IconButton(
+                icon: Icon(
+                  _passwordVisible ? Icons.visibility : Icons.visibility_off,
+                ),
+                onPressed: () {
+                  setState(() {
+                    _passwordVisible = !_passwordVisible;
+                  });
+                },
+              ),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(8.0),
               ),
             ),
-            obscureText: true,
+            obscureText: !_passwordVisible,
           ),
           if (widget.loginError.isNotEmpty)
             Padding(
@@ -121,6 +134,7 @@ class _LoginScreenState extends State<LoginScreen> {
               );
             },
             style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.orange,
               padding: const EdgeInsets.symmetric(horizontal: 48, vertical: 16),
               textStyle: const TextStyle(fontSize: 18),
               shape: RoundedRectangleBorder(
